@@ -1,0 +1,172 @@
+[
+ {
+  "name": "Aceh",
+  "key": "aceh",
+  "bounds": [
+   [
+    1.9271520009641054,
+    94.92191104555839
+   ],
+   [
+    6.1267917531369305,
+    98.33734661585369
+   ]
+  ],
+  "area_ha": 32513.8,
+  "health": "assets/prov_overlays/aceh_health.png",
+  "extent": "assets/prov_overlays/aceh_extent.png"
+ },
+ {
+  "name": "Sumatera Utara",
+  "key": "s_utara",
+  "bounds": [
+   [
+    -0.6887751383619478,
+    97.00861296771441
+   ],
+   [
+    4.3479399046030185,
+    100.48445603581749
+   ]
+  ],
+  "area_ha": 55435.7,
+  "health": "assets/prov_overlays/s_utara_health.png",
+  "extent": "assets/prov_overlays/s_utara_extent.png"
+ },
+ {
+  "name": "Sumatera Barat",
+  "key": "s_barat",
+  "bounds": [
+   [
+    -3.623020000372656,
+    98.54654141065765
+   ],
+   [
+    0.9565735388377352,
+    101.94258807338095
+   ]
+  ],
+  "area_ha": 14341.1,
+  "health": "assets/prov_overlays/s_barat_health.png",
+  "extent": "assets/prov_overlays/s_barat_extent.png"
+ },
+ {
+  "name": "Riau",
+  "key": "riau",
+  "bounds": [
+   [
+    -1.177602030409319,
+    100.00083317041457
+   ],
+   [
+    2.9711540003568144,
+    103.86274334882657
+   ]
+  ],
+  "area_ha": 203569.9,
+  "health": "assets/prov_overlays/riau_health.png",
+  "extent": "assets/prov_overlays/riau_extent.png"
+ },
+ {
+  "name": "Kepulauan Riau",
+  "key": "k_riau",
+  "bounds": [
+   [
+    -1.3252441138247637,
+    103.18114957559249
+   ],
+   [
+    4.845821542430275,
+    109.21710990639708
+   ]
+  ],
+  "area_ha": 55596.1,
+  "health": "assets/prov_overlays/k_riau_health.png",
+  "extent": "assets/prov_overlays/k_riau_extent.png"
+ },
+ {
+  "name": "Kepulauan Bangka Belitung",
+  "key": "k_babel",
+  "bounds": [
+   [
+    -3.8515621272903084,
+    105.05850870581219
+   ],
+   [
+    -1.4435499710542696,
+    108.92182602824869
+   ]
+  ],
+  "area_ha": 57986.3,
+  "health": "assets/prov_overlays/k_babel_health.png",
+  "extent": "assets/prov_overlays/k_babel_extent.png"
+ },
+ {
+  "name": "Bengkulu",
+  "key": "bengkulu",
+  "bounds": [
+   [
+    -5.564358457676677,
+    100.97239169142348
+   ],
+   [
+    -2.2399325499472544,
+    103.8403689267846
+   ]
+  ],
+  "area_ha": 1681.2,
+  "health": "assets/prov_overlays/bengkulu_health.png",
+  "extent": "assets/prov_overlays/bengkulu_extent.png"
+ },
+ {
+  "name": "Jambi",
+  "key": "jambi",
+  "bounds": [
+   [
+    -2.819331288708004,
+    101.081666388693
+   ],
+   [
+    -0.6815487518733174,
+    104.54877893729817
+   ]
+  ],
+  "area_ha": 9968.8,
+  "health": "assets/prov_overlays/jambi_health.png",
+  "extent": "assets/prov_overlays/jambi_extent.png"
+ },
+ {
+  "name": "Sumatera Selatan",
+  "key": "s_selatan",
+  "bounds": [
+   [
+    -4.97375652534332,
+    102.013888894357
+   ],
+   [
+    -1.5816365328996216,
+    106.27062381533685
+   ]
+  ],
+  "area_ha": 177021.2,
+  "health": "assets/prov_overlays/s_selatan_health.png",
+  "extent": "assets/prov_overlays/s_selatan_extent.png"
+ },
+ {
+  "name": "Lampung",
+  "key": "lampung",
+  "bounds": [
+   [
+    -6.217562467433913,
+    103.54070637529901
+   ],
+   [
+    -3.676399193667801,
+    106.33044012221394
+   ]
+  ],
+  "area_ha": 10777.9,
+  "health": "assets/prov_overlays/lampung_health.png",
+  "extent": "assets/prov_overlays/lampung_extent.png"
+ }
+]

@@ -1,0 +1,109 @@
+{
+  "source": "CGMD-AFCC30 (Zhang et al. 2026, Science; Zenodo rec. 18732598, CC-BY 4.0)",
+  "year": 2023,
+  "resolution_m": 30,
+  "method": "Fractional Canopy Cover vs PMN canopy-density classes: sehat(lebat)>=70%, sedang 30-70%, jarang<30%. Pixels FCC<=0 excluded (non-mangrove).",
+  "date_computed": "2026-11-04",
+  "provinces": {
+    "Aceh": {
+      "tiles_intersect": 17,
+      "sehat_ha": 18345.5,
+      "sedang_ha": 10878.2,
+      "jarang_ha": 3315.4,
+      "total_ha": 32539.1,
+      "sehat_pct": 56.38,
+      "sedang_pct": 33.43,
+      "jarang_pct": 10.19
+    },
+    "Sumatera Utara": {
+      "tiles_intersect": 20,
+      "sehat_ha": 42425.8,
+      "sedang_ha": 11741.2,
+      "jarang_ha": 1944.3,
+      "total_ha": 56111.3,
+      "sehat_pct": 75.61,
+      "sedang_pct": 20.92,
+      "jarang_pct": 3.47
+    },
+    "Sumatera Barat": {
+      "tiles_intersect": 13,
+      "sehat_ha": 11983.9,
+      "sedang_ha": 2155.8,
+      "jarang_ha": 278.0,
+      "total_ha": 14417.6,
+      "sehat_pct": 83.12,
+      "sedang_pct": 14.95,
+      "jarang_pct": 1.93
+    },
+    "Riau": {
+      "tiles_intersect": 13,
+      "sehat_ha": 186491.7,
+      "sedang_ha": 16018.5,
+      "jarang_ha": 1668.1,
+      "total_ha": 204178.2,
+      "sehat_pct": 91.34,
+      "sedang_pct": 7.85,
+      "jarang_pct": 0.82
+    },
+    "Kepulauan Riau": {
+      "tiles_intersect": 33,
+      "sehat_ha": 42563.5,
+      "sedang_ha": 13647.6,
+      "jarang_ha": 977.1,
+      "total_ha": 57188.3,
+      "sehat_pct": 74.43,
+      "sedang_pct": 23.86,
+      "jarang_pct": 1.71
+    },
+    "Kepulauan Bangka Belitung": {
+      "tiles_intersect": 11,
+      "sehat_ha": 50074.5,
+      "sedang_ha": 7766.2,
+      "jarang_ha": 593.5,
+      "total_ha": 58434.2,
+      "sehat_pct": 85.69,
+      "sedang_pct": 13.29,
+      "jarang_pct": 1.02
+    },
+    "Bengkulu": {
+      "tiles_intersect": 6,
+      "sehat_ha": 1586.3,
+      "sedang_ha": 124.1,
+      "jarang_ha": 26.5,
+      "total_ha": 1737.0,
+      "sehat_pct": 91.33,
+      "sedang_pct": 7.15,
+      "jarang_pct": 1.53
+    },
+    "Jambi": {
+      "tiles_intersect": 6,
+      "sehat_ha": 8632.1,
+      "sedang_ha": 1132.3,
+      "jarang_ha": 79.4,
+      "total_ha": 9843.7,
+      "sehat_pct": 87.69,
+      "sedang_pct": 11.5,
+      "jarang_pct": 0.81
+    },
+    "Sumatera Selatan": {
+      "tiles_intersect": 12,
+      "sehat_ha": 161760.5,
+      "sedang_ha": 12253.9,
+      "jarang_ha": 2013.0,
+      "total_ha": 176027.4,
+      "sehat_pct": 91.9,
+      "sedang_pct": 6.96,
+      "jarang_pct": 1.14
+    },
+    "Lampung": {
+      "tiles_intersect": 9,
+      "sehat_ha": 8016.3,
+      "sedang_ha": 2262.1,
+      "jarang_ha": 463.9,
+      "total_ha": 10742.3,
+      "sehat_pct": 74.62,
+      "sedang_pct": 21.06,
+      "jarang_pct": 4.32
+    }
+  }
+}

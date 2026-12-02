@@ -1,0 +1,255 @@
+{
+ "meta": {
+  "title": "Klasifikasi Kesehatan Mangrove Sumatera Menggunakan Citra Sentinel-2 dan Deep Learning",
+  "subtitle": "Sentinel-2 + U-Net (pilot extent) · CGMD-AFCC30/Landsat 30 m (kelas kesehatan, 2023)",
+  "crs": "EPSG:4326 (WGS 84)",
+  "sensor": "Sentinel-2 L2A 20 m (pilot extent) + Landsat 30 m (kelas kesehatan)",
+  "year": 2023,
+  "generated": "2026-11-04",
+  "bounds": [
+   [
+    -8.0,
+    94.5
+   ],
+   [
+    7.0,
+    108.0
+   ]
+  ],
+  "grid": {
+   "width": 1688,
+   "height": 1875,
+   "res_deg": 0.008
+  },
+  "sources": [
+   "Extent pilot: Sentinel-2 Level-2A 2025, resolusi 20 m, Kabupaten Tanjung Jabung Timur (4 kecamatan)",
+   "Kelas kesehatan se-Sumatera: CGMD-AFCC30 fractional canopy cover, Zhang et al. 2026 (Science), Zenodo rec. 18732598, CC-BY 4.0",
+   "Pembanding resmi: Peta Mangrove Nasional 2025, SK KLH/BPLH No. 3438/2025 (Lampiran II)",
+   "Model: U-Net (BCE + Dice, 60 epoch, IoU validasi terbaik 0,604), evaluasi 495 titik, bootstrap 2.000x"
+  ]
+ },
+ "total": {
+  "extent_ha": 621219.2,
+  "sehat_ha": 531880.1,
+  "sedang_ha": 77979.9,
+  "jarang_ha": 11359.2,
+  "sehat_pct": 85.6,
+  "sedang_pct": 12.6,
+  "jarang_pct": 1.8,
+  "pmn2025_ha": 679755,
+  "pmn_ratio": 0.914
+ },
+ "perProvinsi": [
+  {
+   "provinsi": "Aceh",
+   "sehat_ha": 18345.5,
+   "sedang_ha": 10878.2,
+   "jarang_ha": 3315.4,
+   "total_ha": 32539.1,
+   "sehat_pct": 56.4,
+   "sedang_pct": 33.4,
+   "jarang_pct": 10.2,
+   "pmn2025_ha": 31966
+  },
+  {
+   "provinsi": "Sumatera Utara",
+   "sehat_ha": 42425.8,
+   "sedang_ha": 11741.2,
+   "jarang_ha": 1944.3,
+   "total_ha": 56111.3,
+   "sehat_pct": 75.6,
+   "sedang_pct": 20.9,
+   "jarang_pct": 3.5,
+   "pmn2025_ha": 62375
+  },
+  {
+   "provinsi": "Sumatera Barat",
+   "sehat_ha": 11983.9,
+   "sedang_ha": 2155.8,
+   "jarang_ha": 278.0,
+   "total_ha": 14417.6,
+   "sehat_pct": 83.1,
+   "sedang_pct": 15.0,
+   "jarang_pct": 1.9,
+   "pmn2025_ha": 17164
+  },
+  {
+   "provinsi": "Riau",
+   "sehat_ha": 186491.7,
+   "sedang_ha": 16018.5,
+   "jarang_ha": 1668.1,
+   "total_ha": 204178.2,
+   "sehat_pct": 91.3,
+   "sedang_pct": 7.8,
+   "jarang_pct": 0.8,
+   "pmn2025_ha": 230911
+  },
+  {
+   "provinsi": "Kepulauan Riau",
+   "sehat_ha": 42563.5,
+   "sedang_ha": 13647.6,
+   "jarang_ha": 977.1,
+   "total_ha": 57188.3,
+   "sehat_pct": 74.4,
+   "sedang_pct": 23.9,
+   "jarang_pct": 1.7,
+   "pmn2025_ha": 67391
+  },
+  {
+   "provinsi": "Kepulauan Bangka Belitung",
+   "sehat_ha": 50074.5,
+   "sedang_ha": 7766.2,
+   "jarang_ha": 593.5,
+   "total_ha": 58434.2,
+   "sehat_pct": 85.7,
+   "sedang_pct": 13.3,
+   "jarang_pct": 1.0,
+   "pmn2025_ha": 69606
+  },
+  {
+   "provinsi": "Bengkulu",
+   "sehat_ha": 1586.3,
+   "sedang_ha": 124.1,
+   "jarang_ha": 26.5,
+   "total_ha": 1737.0,
+   "sehat_pct": 91.3,
+   "sedang_pct": 7.1,
+   "jarang_pct": 1.5,
+   "pmn2025_ha": 2518
+  },
+  {
+   "provinsi": "Jambi",
+   "sehat_ha": 8632.1,
+   "sedang_ha": 1132.3,
+   "jarang_ha": 79.4,
+   "total_ha": 9843.7,
+   "sehat_pct": 87.7,
+   "sedang_pct": 11.5,
+   "jarang_pct": 0.8,
+   "pmn2025_ha": 12667
+  },
+  {
+   "provinsi": "Sumatera Selatan",
+   "sehat_ha": 161760.5,
+   "sedang_ha": 12253.9,
+   "jarang_ha": 2013.0,
+   "total_ha": 176027.4,
+   "sehat_pct": 91.9,
+   "sedang_pct": 7.0,
+   "jarang_pct": 1.1,
+   "pmn2025_ha": 174371
+  },
+  {
+   "provinsi": "Lampung",
+   "sehat_ha": 8016.3,
+   "sedang_ha": 2262.1,
+   "jarang_ha": 463.9,
+   "total_ha": 10742.3,
+   "sehat_pct": 74.6,
+   "sedang_pct": 21.1,
+   "jarang_pct": 4.3,
+   "pmn2025_ha": 10786
+  }
+ ],
+ "thresholds": {
+  "sehat": "FCC ≥ 70% (kanopi lebat)",
+  "sedang": "30% ≤ FCC < 70%",
+  "jarang": "FCC < 30%"
+ },
+ "pmn": {
+  "year": 2025,
+  "total_ha": 679755,
+  "source": "SK Menteri LH/Kepala BPLH No. 3438/2025, Lampiran II",
+  "note": "Pembanding resmi nasional; beda sensor (Sentinel-2+Planet 10 m vs Landsat 30 m) dan tahun (2025 vs 2023)"
+ },
+ "model": {
+  "pilot": "Kabupaten Tanjung Jabung Timur, Jambi",
+  "sensor": "Sentinel-2 Level-2A 2025, resolusi 20 m",
+  "architecture": "U-Net (encoder-decoder dengan skip connection)",
+  "params": 7770000,
+  "input_res_m": 20,
+  "loss": "Binary Cross Entropy + Dice",
+  "optimizer": "Adam, LR 1e-3, cosine annealing",
+  "pos_weight": 2.0,
+  "epochs": 60,
+  "best_epoch": 24,
+  "best_val_iou": 0.604,
+  "loss_first": 0.907,
+  "loss_last": 0.307,
+  "labels_prepared": 600,
+  "labels_valid": 495,
+  "bootstrap": 2000,
+  "bootstrap_seed": 20250922,
+  "metrics": {
+   "iou": 0.325,
+   "iou_lo": 0.27,
+   "iou_hi": 0.379,
+   "f1": 0.49,
+   "f1_lo": 0.425,
+   "f1_hi": 0.55,
+   "oa": 0.627,
+   "oa_lo": 0.584,
+   "oa_hi": 0.667,
+   "precision": 0.669,
+   "recall": 0.387
+  },
+  "perKecamatan": [
+   {
+    "nama": "Kuala Jambi",
+    "n": 121,
+    "iou": 0.323,
+    "f1": 0.488,
+    "precision": 0.636,
+    "recall": 0.396,
+    "sehat_ha": 3568,
+    "kurang_ha": 465,
+    "degraded_ha": 528,
+    "total_ha": 4561
+   },
+   {
+    "nama": "Mendahara",
+    "n": 120,
+    "iou": 0.297,
+    "f1": 0.458,
+    "precision": 0.667,
+    "recall": 0.349,
+    "sehat_ha": 4869,
+    "kurang_ha": 621,
+    "degraded_ha": 648,
+    "total_ha": 6138
+   },
+   {
+    "nama": "Muara Sabak Timur",
+    "n": 127,
+    "iou": 0.324,
+    "f1": 0.49,
+    "precision": 0.774,
+    "recall": 0.358,
+    "sehat_ha": 1874,
+    "kurang_ha": 258,
+    "degraded_ha": 380,
+    "total_ha": 2512
+   },
+   {
+    "nama": "Nipah Panjang",
+    "n": 127,
+    "iou": 0.361,
+    "f1": 0.53,
+    "precision": 0.611,
+    "recall": 0.468,
+    "sehat_ha": 2452,
+    "kurang_ha": 538,
+    "degraded_ha": 263,
+    "total_ha": 3253
+   }
+  ],
+  "pilot_total": {
+   "sehat_ha": 12763,
+   "kurang_ha": 1882,
+   "degraded_ha": 1819,
+   "total_ha": 16464
+  },
+  "health_rule_pilot": "NDVI >= 0,7 dan NDMI >= 0,2 (sehat); NDVI > 0,55 atau NDMI > 0,1 (kurang sehat); sisanya terdegradasi",
+  "source": "BAB III implementasi; evaluasi D1b (495 titik, bootstrap 2000, seed 20250922)"
+ }
+}

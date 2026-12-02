@@ -1,0 +1,61 @@
+{
+  "source_2024": "SK Menhut No. 594/2025 ttg Peta Mangrove Nasional Tahun 2024 (Lampiran II), ditetapkan 2025-02-25, citra Sentinel-2 + Planet 2024",
+  "source_2025": "SK Menteri LH/Kepala BPLH No. 3438/2025 ttg Peta Mangrove Nasional Tahun 2025 (Lampiran II), ditetapkan 2025-12-23",
+  "sumatra_2024_eksisting_ha": 673376,
+  "sumatra_2024_potensi_ha": 118340,
+  "sumatra_2025_luas_ha": 679755,
+  "per_provinsi_2024": {
+    "Aceh": [
+      31772,
+      28918
+    ],
+    "Sumatera Utara": [
+      61430,
+      14465
+    ],
+    "Sumatera Barat": [
+      16531,
+      1211
+    ],
+    "Riau": [
+      231438,
+      12234
+    ],
+    "Kepulauan Riau": [
+      66943,
+      4991
+    ],
+    "Kepulauan Bangka Belitung": [
+      66712,
+      9556
+    ],
+    "Bengkulu": [
+      2621,
+      1939
+    ],
+    "Jambi": [
+      12018,
+      667
+    ],
+    "Sumatera Selatan": [
+      173114,
+      44052
+    ],
+    "Lampung": [
+      10797,
+      307
+    ]
+  },
+  "per_provinsi_2025": {
+    "Aceh": 31966,
+    "Sumatera Utara": 62375,
+    "Sumatera Barat": 17164,
+    "Riau": 230911,
+    "Kepulauan Riau": 67391,
+    "Kepulauan Bangka Belitung": 69606,
+    "Bengkulu": 2518,
+    "Jambi": 12667,
+    "Sumatera Selatan": 174371,
+    "Lampung": 10786
+  }
+}
