@@ -1,0 +1,1337 @@
+MANGROVE HEALTH CLASSIFICATION USING SENTINEL-2 SATELLITE
+        IMAGERY AND DEEP LEARNING IN SUMATRA
+                      Capstone Project
+
+
+
+
+                        Disusun oleh :
+            Aulia Afdhal Hafidzah        G1A024029
+            Okta Kurnia Ariansyah        G1A024099
+          Naufal Rizqullah Ramadhan      G1A024100
+
+
+
+
+             PROGRAM STUDI INFORMATIKA
+                    FAKULTAS TEKNIK
+                 UNIVERSITAS BENGKULU
+                            2026
+                    HALAMAN PENGESAHAN
+                PROPOSAL CAPSTONE PROJECT
+MANGROVE HEALTH CLASSIFICATION USING SENTINEL-2 SATELLITE
+          IMAGERY AND DEEP LEARNING IN SUMATRA
+                 Komputasi Cerdas & Data Science
+
+
+
+
+                            Disusun oleh :
+              Aulia Afdhal Hafidzah              G1A024029
+              Okta Kurnia Ariansyah              G1A024099
+            Naufal Rizqullah Ramadhan            G1A024100
+
+
+
+
+                        Telah disetujui oleh :
+
+
+
+
+                    Dosen Pembimbing Capstone
+
+
+
+
+              Ir. Arie Vatresia, S.T., M.T.I., Ph.D., IPP.
+                         NIDN: 0004028501
+                                                             DAFTAR ISI
+
+
+HALAMAN PENGESAHAN........................................................................................................ i
+
+DAFTAR ISI.................................................................................................................................. ii
+
+DAFTAR TABEL......................................................................................................................... iv
+
+DAFTAR GAMBAR..................................................................................................................... v
+
+DAFTAR ISTILAH...................................................................................................................... vi
+
+BAB I. PENDAHULUAN............................................................................................................ 1
+
+   1.1.                Latar Belakang..................................................................................................... 1
+
+   1.2.                Rumusan Masalah................................................................................................3
+
+   1.3.                Batasan Masalah..................................................................................................3
+
+   1.4.                Tujuan Capstone Project.....................................................................................3
+
+   1.5.                Manfaat Capstone Project...................................................................................4
+
+BAB II. ANALISIS KEBUTUHAN DAN PERANCANGAN..................................................6
+
+   2.1.                Analisis Kebutuhan..............................................................................................6
+
+       2.1.1.              Pengumpulan Kebutuhan (Requirement Gathering)..................................6
+
+       2.1.2.              Proses Analisis Kebutuhan (Requirement Analysis)....................................7
+
+       2.1.3.              Daftar Kebutuhan............................................................................................8
+
+   2.2.                Perancangan.......................................................................................................10
+
+       2.2.1.              Use Case Diagram..........................................................................................11
+
+       2.2.2.              Activity Diagram............................................................................................12
+
+       2.2.3.              Sequence Diagram.........................................................................................17
+
+       2.2.4.              Class Diagram................................................................................................ 18
+
+   2.3.                Entity Relationship Diagram (ERD)................................................................19
+
+BAB III. IMPLEMENTASI CAPSTONE PROJECT............................................................22
+
+   3.1                 Tahapan dan Realisasi Capstone Project........................................................22
+   3.2                Timeline Capstone Project................................................................................26
+
+   3.3                Hasil Capstone Project......................................................................................30
+
+   3.3.1 Arsitektur dan Struktur Berkas Dashboard................................................................30
+
+   3.3.2 Tab Peta........................................................................................................................... 32
+
+   3.3.3 Tab Ringkasan................................................................................................................33
+
+   3.3.4 Tab Provinsi....................................................................................................................33
+
+   3.3.5 Tab Metode......................................................................................................................34
+
+   3.4                Pengujian Hasil Capstone Project....................................................................36
+
+BAB IV. KESIMPULAN CAPSTONE PROJECT.................................................................37
+
+DAFTAR PUSTAKA...................................................................................................................39
+
+LAMPIRAN.................................................................................................................................41
+                                                      DAFTAR TABEL
+Tabel 2.1 Kebutuhan Data............................................................................................................... 8
+Tabel 2.2 Kebutuhan Fungsional..................................................................................................... 9
+Tabel 2.3 Kebutuhan Nonfungsional............................................................................................. 10
+Tabel 3.1 Rekapitulasi Tahapan dan Status Realisasi Capstone Project                                     25
+Tabel 3.2 Timeline, Penanggung Jawab, dan Progres Capstone Project.......................................27
+Tabel 3.3 Halaman/Komponen dan Fungsi Dashboard.................................................................31
+Tabel 3.4 Hasil Pengujian Dashboard...........................................................................................36
+Tabel 3.5 Hasil Evaluasi Model Segmentasi Mangrove                                  35
+                                                  DAFTAR GAMBAR
+Gambar 2.1 Use Case Diagram Website Mangrove Sumatera......................................................12
+Gambar 2.2 Activity Diagram Melihat Beranda............................................................................13
+Gambar 2.3 Activity Diagram Melihat Peta Kesehatan................................................................14
+Gambar 2.4 Activity Diagram Melihat Ringkasan Data...............................................................15
+Gambar 2.5 Activity Diagram Melihat Metode Pengolahan Data................................................16
+Gambar 2.6 Sequence Diagram.....................................................................................................17
+Gambar 2.7 Class Diagram Website Mangrove Sumatera............................................................18
+Gambar 2.8 ERD Mangrove Sumatera.......................................................................................... 20
+Gambar 3.1 Alur Tahapan dan Status Realisasi Capstone Project................................................22
+Gambar 3.2 Tampilan Tab Peta Kesehatan Mangrove Sumatera..................................................32
+Gambar 3.3 Tampilan Tab Ringkasan Kesehatan Mangrove Sumatera                                       33
+Gambar 3.4 Tab Provinsi Kesehatan Mangrove Sumatera............................................................34
+Gambar 3.5 Tab Metode Kesehatan Mangrove Sumatera.............................................................35
+                                      DAFTAR ISTILAH
+
+
+
+A
+Activity Diagram          Diagram UML yang menggambarkan alur aktivitas antara pengguna
+                          dan sistem pada suatu fitur.
+Ambang Kesehatan          Nilai batas (misalnya FCC atau NDVI/NDMI) yang memisahkan
+                          kategori kesehatan mangrove.
+Analisis Sensitivitas     Analisis untuk melihat perubahan hasil luas mangrove ketika
+                          parameter atau ambang batas divariasikan.
+C
+CGMD-AFCC30               Dataset tutupan kanopi mangrove (Fractional Canopy Cover)
+                          resolusi 30 meter berbasis citra Landsat yang menjadi data utama
+                          proyek.
+Citra Satelit             Gambar permukaan bumi yang direkam oleh sensor satelit.
+Class Diagram             Diagram UML yang menggambarkan kelas, atribut, metode, dan
+                          hubungan antarkelas dalam sistem.
+Compatibility Testing     Pengujian untuk memastikan website dapat berjalan baik pada
+                          berbagai peramban atau perangkat.
+Confusion Matrix          Tabel perbandingan antara hasil prediksi dan data referensi yang
+                          digunakan untuk menghitung kinerja klasifikasi.
+D
+Dashboard                 Halaman web yang merangkum peta, statistik, grafik, dan tabel
+                          secara ringkas dan interaktif.
+Dataset                   Kumpulan data yang digunakan untuk pelatihan, pengujian, atau
+                          analisis.
+Deep Learning             Cabang machine learning berbasis jaringan saraf berlapis yang
+                          mempelajari pola dari data, termasuk data citra.
+E
+Ekstraksi Fitur           Proses mengambil karakteristik penting dari citra, misalnya indeks
+                          vegetasi, sebagai masukan model.
+ERD                (Entity Diagram yang menggambarkan entitas, atribut, serta hubungan
+Relationship Diagram)      antarentitas dalam basis data.
+Extent Mangrove            Sebaran atau batas luasan area yang teridentifikasi sebagai
+                           mangrove.
+F
+F1-score                   Rata-rata harmonik antara precision dan recall yang digunakan
+                           untuk menilai kinerja klasifikasi.
+Footprint                  Cakupan wilayah suatu objek atau data pada peta.
+Foreign Key (FK)           Atribut yang merujuk pada Primary Key entitas lain untuk
+                           menghubungkan dua entitas.
+Fractional        Canopy Persentase tutupan tajuk (kanopi) vegetasi pada setiap piksel;
+Cover (FCC)                digunakan sebagai indikator kerapatan dan kesehatan mangrove.
+Functional Testing         Pengujian    untuk    memastikan     setiap   fitur   berfungsi   sesuai
+                           kebutuhan.
+G
+Gantt Chart                Bagan batang yang menampilkan jadwal kegiatan proyek.
+Geospasial                 Data atau informasi yang berkaitan dengan lokasi di permukaan
+                           bumi.
+H
+Hektare (ha)               Satuan luas yang setara dengan 10.000 m².
+HTTPS          (Hypertext Protokol komunikasi web yang terenkripsi sehingga data yang
+Transfer         Protocol dikirim lebih aman.
+Secure)
+I
+Intersection over Union Metrik yang mengukur tingkat tumpang tindih antara hasil prediksi
+(IoU)                      dan data referensi.
+J
+JSON           (JavaScript Format berkas teks berstruktur untuk menyimpan data; pada sistem
+Object Notation)           digunakan pada berkas data.json.
+K
+Kappa                      Metrik kesesuaian hasil klasifikasi dengan data referensi setelah
+                           memperhitungkan kemungkinan kebetulan.
+Kurva S                    Grafik progres kumulatif proyek terhadap waktu.
+L
+Landsat                    Program satelit observasi bumi yang menjadi sumber data FCC
+                           pada proyek ini.
+Layer Peta                 Lapisan informasi pada peta yang dapat ditampilkan atau
+                           disembunyikan.
+M
+Mangrove                   Ekosistem hutan pesisir yang tumbuh di zona pasang surut.
+Minimum Mapping Unit Ukuran area terkecil yang dipetakan sebagai satu objek.
+(MMU)
+N
+NDMI         (Normalized Indeks yang menggambarkan kadar kelembapan vegetasi.
+Difference      Moisture
+Index)
+NDVI         (Normalized Indeks yang menggambarkan tingkat kehijauan atau kerapatan
+Difference    Vegetation vegetasi.
+Index)
+O
+Overall Accuracy           Persentase prediksi yang benar dari seluruh data uji.
+P
+Penginderaan Jauh          Teknik memperoleh informasi permukaan bumi tanpa kontak
+                           langsung, misalnya melalui satelit.
+Performance Testing        Pengujian kecepatan dan kinerja website, misalnya waktu muat
+                           halaman.
+Peta          Mangrove Peta mangrove nasional tahun 2025 yang digunakan sebagai data
+Nasional (PMN)             pembanding luas mangrove.
+Piksel                     Elemen terkecil pada citra raster; pada data FCC berukuran 30 × 30
+                           meter (0,09 hektare).
+Prapemrosesan              Tahap menyiapkan citra sebelum dianalisis, seperti pemotongan
+(Preprocessing)            wilayah dan penyaringan tutupan awan.
+Precision                  Proporsi prediksi positif yang benar.
+Primary Key (PK)    Atribut yang mengidentifikasi setiap data pada suatu entitas secara
+                    unik.
+R
+Raster              Data spasial berbentuk kisi piksel yang masing-masing memiliki
+                    nilai tertentu.
+Recall              Proporsi data positif sebenarnya yang berhasil terdeteksi.
+Resolusi Spasial    Ukuran permukaan bumi yang diwakili oleh satu piksel, misalnya
+                    30 meter.
+S
+Security Testing    Pengujian aspek keamanan website.
+Sentinel-2          Satelit observasi bumi program Copernicus (ESA) yang merekam
+                    citra dalam beberapa kanal spektral.
+Sequence Diagram    Diagram UML yang menggambarkan urutan interaksi antara
+                    pengguna dan komponen sistem.
+T
+Tile                Potongan data raster berukuran tetap; pada proyek ini berukuran 1°
+                    × 1°.
+Tutupan Awan        Bagian citra yang tertutup awan sehingga mengganggu analisis.
+U
+Usability Testing   Pengujian kemudahan penggunaan dan kejelasan struktur website.
+Use Case Diagram    Diagram UML yang menggambarkan interaksi aktor dengan fungsi-
+                    fungsi sistem.
+V
+Validasi            Proses memeriksa kebenaran hasil klasifikasi terhadap data acuan.
+                                                                                1
+
+
+
+
+                                     BAB I.
+                                PENDAHULUAN
+
+1.1. Latar Belakang
+        Ekosistem mangrove merupakan salah satu ekosistem pesisir yang memiliki
+peran penting dalam menjaga keseimbangan lingkungan. Mangrove berfungsi sebagai
+pelindung wilayah pesisir dari abrasi, mengurangi dampak gelombang, menjadi
+habitat bagi berbagai jenis organisme, serta berperan dalam menyerap dan
+menyimpan karbon. Selain memiliki manfaat ekologis, ekosistem mangrove juga
+mendukung kehidupan masyarakat pesisir melalui penyediaan sumber daya perikanan
+dan berbagai manfaat ekonomi lainnya. Oleh karena itu, keberadaan dan kondisi
+kesehatan mangrove perlu dipantau secara berkelanjutan agar kelestariannya tetap
+terjaga.
+        Indonesia memiliki kawasan mangrove yang tersebar di berbagai wilayah,
+termasuk Pulau Sumatra. Berdasarkan data Statistik Lingkungan Hidup Indonesia
+2025, luas mangrove eksisting tahun 2024 di beberapa provinsi di Sumatra
+menunjukkan persebaran yang cukup beragam. Sumatera Selatan tercatat memiliki
+luas sekitar 173.114 hektare, Riau sekitar 231.438 hektare, Sumatera Utara sekitar
+61.430 hektare, sedangkan Jambi sekitar 12.018 hektare. Data tersebut menunjukkan
+bahwa ekosistem mangrove di Sumatra tidak hanya terdapat di satu wilayah, tetapi
+tersebar di berbagai provinsi dengan luasan yang berbeda-beda. Kondisi ini
+menunjukkan pentingnya pemantauan mangrove dengan cakupan wilayah yang lebih
+luas.
+        Meskipun memiliki peran penting, ekosistem mangrove menghadapi berbagai
+tekanan lingkungan, seperti alih fungsi lahan menjadi tambak dan permukiman,
+penebangan, pencemaran, serta perubahan kondisi lingkungan pesisir. Tekanan
+tersebut dapat memengaruhi luas tutupan dan kondisi kesehatan vegetasi mangrove.
+Perbedaan kondisi lingkungan dan aktivitas manusia di setiap wilayah juga dapat
+menyebabkan kondisi mangrove tidak seragam. Oleh karena itu, diperlukan informasi
+                                                                                   2
+
+
+
+
+mengenai persebaran dan kondisi kesehatan mangrove yang dapat digunakan sebagai
+dasar pemantauan dan pengelolaan ekosistem pesisir.
+     Pemantauan mangrove dalam wilayah yang luas memiliki tantangan apabila
+hanya mengandalkan pengamatan langsung di lapangan. Pengamatan lapangan
+membutuhkan waktu, tenaga, biaya, serta akses ke lokasi yang terkadang sulit
+dijangkau. Salah satu alternatif yang dapat digunakan adalah pemanfaatan teknologi
+penginderaan jauh melalui citra satelit. Citra Sentinel-2 memiliki kemampuan
+merekam permukaan bumi menggunakan beberapa kanal spektral yang dapat
+dimanfaatkan untuk mengamati karakteristik vegetasi. Data tersebut dapat digunakan
+untuk membantu mengidentifikasi persebaran dan menganalisis kondisi vegetasi
+mangrove pada wilayah yang luas.
+     Selain penginderaan jauh, perkembangan teknologi kecerdasan buatan,
+khususnya Deep Learning, memberikan peluang untuk meningkatkan proses analisis
+citra satelit. Deep Learning mampu mempelajari pola dan karakteristik objek dari
+data citra sehingga dapat dimanfaatkan dalam proses identifikasi maupun klasifikasi.
+Penggabungan citra Sentinel-2 dengan metode Deep Learning diharapkan dapat
+membantu menghasilkan informasi mengenai kondisi kesehatan mangrove secara
+lebih sistematis dan mencakup wilayah yang lebih luas.
+     Berdasarkan    permasalahan    tersebut,   penelitian   ini   mengangkat   judul
+“Mangrove Health Classification Using Sentinel-2 Satellite Imagery and Deep
+Learning in Sumatra”. Penelitian ini berfokus pada pemanfaatan citra satelit
+Sentinel-2 dan metode Deep Learning untuk melakukan klasifikasi kesehatan
+mangrove di wilayah Sumatra. Hasil pengolahan data diharapkan dapat memberikan
+gambaran mengenai persebaran dan kondisi kesehatan mangrove serta menjadi
+informasi pendukung dalam pemantauan dan pengelolaan ekosistem mangrove secara
+berkelanjutan.
+                                                                              3
+
+
+
+
+1.2. Rumusan Masalah
+      Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam
+penelitian ini adalah:
+   1. Bagaimana mengidentifikasi persebaran ekosistem mangrove di wilayah
+       Sumatra menggunakan citra satelit Sentinel-2?
+   2. Bagaimana menerapkan metode Deep Learning untuk mendukung proses
+       klasifikasi kesehatan mangrove?
+   3. Bagaimana mengklasifikasikan kondisi kesehatan mangrove berdasarkan
+       karakteristik vegetasi yang diperoleh dari citra satelit?
+   4. Bagaimana mengetahui hasil dan tingkat kinerja klasifikasi kesehatan
+       mangrove yang dilakukan?
+   5. Bagaimana menyajikan informasi persebaran dan klasifikasi kesehatan
+       mangrove agar dapat dipahami dan dimanfaatkan oleh pengguna?
+
+1.3. Batasan Masalah
+      Agar penelitian lebih terarah dan tidak menyimpang dari tujuan yang telah
+ditentukan, batasan masalah dalam penelitian ini adalah:
+      1. Wilayah penelitian dibatasi pada kawasan mangrove di Pulau Sumatra
+          sesuai cakupan data penelitian.
+      2. Data citra satelit yang digunakan adalah Sentinel-2.
+      3. Metode yang digunakan dalam penelitian adalah Deep Learning.
+      4. Klasifikasi difokuskan pada tingkat kesehatan mangrove berdasarkan
+          karakteristik yang dapat diperoleh dari citra satelit.
+      5. Evaluasi dilakukan berdasarkan data validasi dan metrik evaluasi yang
+          tersedia dalam penelitian.
+
+1.4. Tujuan Capstone Project
+      Tujuan dari penelitian ini adalah:
+                                                                                      4
+
+
+
+
+     1. Mengidentifikasi persebaran ekosistem mangrove di wilayah Sumatra
+        menggunakan citra satelit Sentinel-2.
+     2. Menerapkan metode Deep Learning dalam proses analisis dan klasifikasi
+        kesehatan mangrove.
+     3. Menghasilkan     informasi    klasifikasi     kondisi   kesehatan      mangrove
+        berdasarkan karakteristik vegetasi.
+     4. Mengetahui     kinerja   metode       klasifikasi   melalui   proses    evaluasi
+        menggunakan data validasi.
+     5. Menyajikan informasi persebaran dan kondisi kesehatan mangrove agar
+        dapat digunakan sebagai bahan pendukung pemantauan ekosistem pesisir.
+
+1.5. Manfaat Capstone Project
+     Penelitian ini diharapkan dapat memberikan manfaat sebagai berikut.
+        1. Bagi Pemerintah dan Instansi Terkait, Hasil penelitian diharapkan dapat
+            menjadi informasi pendukung dalam pemantauan kondisi ekosistem
+            mangrove di wilayah Sumatra. Informasi persebaran dan klasifikasi
+            kesehatan mangrove dapat membantu memberikan gambaran mengenai
+            wilayah yang memerlukan perhatian dalam upaya perlindungan dan
+            pengelolaan mangrove.
+        2. Bagi Masyarakat, Penelitian ini diharapkan dapat meningkatkan
+            pemahaman masyarakat mengenai persebaran dan pentingnya menjaga
+            kesehatan ekosistem mangrove. Informasi yang dihasilkan juga
+            diharapkan dapat meningkatkan kesadaran terhadap pentingnya
+            pelestarian lingkungan pesisir.
+        3. Bagi Akademisi dan Peneliti, Penelitian ini dapat menjadi bahan
+            referensi untuk pengembangan penelitian selanjutnya, khususnya dalam
+            bidang penginderaan jauh, pengolahan citra satelit, klasifikasi vegetasi,
+            dan penerapan Deep Learning untuk pemantauan lingkungan.
+                                                                   5
+
+
+
+
+4. Bagi Pengembangan Teknologi, Penelitian ini diharapkan dapat
+   memberikan kontribusi terhadap pemanfaatan teknologi citra satelit
+   Sentinel-2 dan Deep Learning dalam proses klasifikasi kesehatan
+   mangrove pada wilayah geografis yang luas.
+                                                                                   6
+
+
+
+
+                                        BAB II.
+                ANALISIS KEBUTUHAN DAN PERANCANGAN
+
+2.1. Analisis Kebutuhan
+      Analisis kebutuhan merupakan tahap untuk mengidentifikasi berbagai
+kebutuhan yang diperlukan dalam pelaksanaan Capstone Project berjudul Mangrove
+Health Classification Using Sentinel-2 Satellite Imagery and Deep Learning in
+Sumatra. Analisis ini dilakukan untuk mengetahui kebutuhan data, proses
+pengolahan, metode klasifikasi, evaluasi, serta penyajian hasil penelitian.
+      Penelitian ini berfokus pada pemanfaatan citra satelit Sentinel-2 dan metode
+Deep Learning untuk mengklasifikasikan tingkat kesehatan mangrove di wilayah
+Sumatra. Oleh karena itu, analisis kebutuhan diarahkan pada ketersediaan data citra
+satelit, informasi pendukung mengenai kawasan mangrove, penentuan kelas
+kesehatan, serta kebutuhan evaluasi hasil klasifikasi.
+
+2.1.1. Pengumpulan Kebutuhan (Requirement Gathering)
+      Proses pengambilan data dilakukan untuk memperoleh informasi yang
+diperlukan sebagai dasar pelaksanaan penelitian. Pengumpulan data direncanakan
+melalui pemanfaatan data sekunder yang berasal dari sumber data geospasial dan
+referensi ilmiah yang relevan.
+      Data utama yang digunakan dalam penelitian ini adalah citra satelit Sentinel-2
+yang mencakup kawasan mangrove di wilayah Sumatra. Citra tersebut digunakan
+sebagai sumber informasi spektral dan spasial untuk menganalisis karakteristik
+vegetasi mangrove.
+      Selain citra satelit, diperlukan data batas wilayah penelitian untuk menentukan
+cakupan area pengolahan. Data pendukung mengenai persebaran mangrove juga
+diperlukan untuk membantu proses identifikasi kawasan yang menjadi objek
+penelitian.
+                                                                                   7
+
+
+
+
+      Pengumpulan referensi ilmiah dilakukan untuk memperoleh informasi
+mengenai karakteristik kesehatan mangrove, pemanfaatan citra Sentinel-2, serta
+penerapan metode Deep Learning dalam klasifikasi citra. Referensi tersebut menjadi
+dasar dalam menentukan pendekatan pengolahan data dan kriteria klasifikasi yang
+akan digunakan.
+      Seluruh data yang diperoleh selanjutnya diperiksa berdasarkan kesesuaian
+wilayah, kelengkapan, kualitas, dan relevansinya terhadap tujuan penelitian.
+
+2.1.2. Proses Analisis Kebutuhan (Requirement Analysis)
+      Proses analisis kebutuhan dilakukan dengan mengkaji data yang telah
+dikumpulkan untuk menentukan kebutuhan dalam membangun solusi klasifikasi
+kesehatan mangrove. Analisis ini berfokus pada tahapan pengolahan citra satelit
+hingga menghasilkan informasi klasifikasi yang dapat dievaluasi dan dipahami.
+      Berdasarkan permasalahan yang diangkat, terdapat beberapa kebutuhan utama
+dalam penelitian ini.
+      Pertama, diperlukan data citra Sentinel-2 yang mencakup kawasan penelitian di
+Sumatra. Data tersebut menjadi sumber utama untuk memperoleh informasi
+karakteristik vegetasi mangrove.
+      Kedua, diperlukan proses prapemrosesan citra untuk mempersiapkan data
+sebelum digunakan dalam proses klasifikasi. Tahapan ini perlu memperhatikan
+kualitas citra, tutupan awan, serta kesesuaian data yang digunakan.
+      Ketiga, diperlukan proses identifikasi kawasan mangrove agar proses klasifikasi
+kesehatan dilakukan pada objek penelitian yang sesuai.
+      Keempat, diperlukan metode Deep Learning yang dapat mempelajari pola dan
+karakteristik citra untuk menghasilkan klasifikasi kesehatan mangrove. Penerapan
+metode tersebut harus didukung oleh dataset yang sesuai dan memiliki dasar
+pelabelan yang dapat dipertanggungjawabkan.
+                                                                                    8
+
+
+
+
+       Kelima, diperlukan proses evaluasi untuk mengetahui kinerja model dalam
+melakukan klasifikasi. Evaluasi dilakukan menggunakan data pengujian dan metrik
+yang sesuai dengan metode penelitian.
+       Berdasarkan hasil analisis tersebut, kebutuhan penelitian dikelompokkan
+menjadi kebutuhan data, kebutuhan fungsional, dan kebutuhan nonfungsional sebagai
+dasar pengembangan sistem penelitian.
+
+2.1.3. Daftar Kebutuhan
+       Daftar kebutuhan disusun berdasarkan hasil identifikasi dan analisis terhadap
+permasalahan penelitian. Kebutuhan tersebut dibagi menjadi kebutuhan data,
+kebutuhan fungsional, dan kebutuhan nonfungsional.
+A. Kebutuhan Data
+                                 Tabel 2.1 Kebutuhan Data
+
+ No.                    Kebutuhan Data                           Kegunaan
+                                                         Sumber data utama untuk
+ 1                   Citra satelit Sentinel-2                 analisis kawasan
+                                                                  mangrove
+                                                            Menentukan cakupan
+ 2                 Data batas wilayah Sumatra
+                                                             wilayah penelitian
+                                                            Membantu identifikasi
+ 3              Data referensi kawasan mangrove
+                                                               objek penelitian
+                                                         Menjadi dasar penentuan
+ 4           Data atau referensi kesehatan mangrove
+                                                               kelas kesehatan
+                                                         Digunakan dalam proses
+                                                         pelatihan dan pengujian
+ 5                      Dataset berlabel
+                                                         model sesuai pembagian
+                                                                   dataset
+                                                              Digunakan untuk
+ 6                        Data validasi
+                                                             mengevaluasi hasil
+                                                                                9
+
+
+
+
+                                                              klasifikasi
+B. Kebutuhan Fungsional
+                          Tabel 2.2 Kebutuhan Fungsional
+
+ID                        Kebutuhan                           Keterangan
+                                                      Sistem atau alur kerja
+                                                      mampu menggunakan
+FK-01             Pengumpulan data citra
+                                                      citra Sentinel-2 sesuai
+                                                           wilayah penelitian
+                                                            Data citra dapat
+FK-02               Prapemrosesan citra               dipersiapkan sebelum
+                                                           proses klasifikasi
+                                                    Proses dapat menentukan
+FK-03          Identifikasi kawasan mangrove          kawasan yang menjadi
+                                                           objek klasifikasi
+                                                       Model dapat dilatih
+FK-04          Pelatihan model Deep Learning          menggunakan dataset
+                                                       yang telah disiapkan
+                                                      Model menghasilkan
+                                                        kategori kesehatan
+FK-05         Klasifikasi kesehatan mangrove
+                                                      mangrove berdasarkan
+                                                      kelas yang ditentukan
+                                                      Hasil klasifikasi dapat
+FK-06                 Evaluasi model                 dievaluasi menggunakan
+                                                            data pengujian
+                                                      Hasil klasifikasi dapat
+                                                     disajikan dalam bentuk
+FK-07                 Penyajian hasil
+                                                       informasi atau peta
+                                                      sesuai keluaran proyek
+                                                                                   10
+
+
+
+
+C. Kebutuhan Nonfungsional
+                          Tabel 2.3 Kebutuhan Nonfungsional
+
+ID                        Kebutuhan                           Keterangan
+                                                      Data yang digunakan harus
+NFK-01                   Kualitas data                sesuai dengan cakupan dan
+                                                         kebutuhan penelitian
+                                                    Proses klasifikasi harus dapat
+NFK-02               Ketepatan klasifikasi             dievaluasi menggunakan
+                                                          metrik yang sesuai
+                                                    Tahapan pengolahan data perlu
+                                                    didokumentasikan agar dapat
+NFK-03                 Reproduksibilitas
+                                                       ditelusuri dan dijalankan
+                                                               kembali
+                                                    Data citra, dataset, model, dan
+NFK-04                 Pengelolaan data             hasil klasifikasi perlu disimpan
+                                                           secara terstruktur
+                                                      Hasil penelitian disajikan
+NFK-05                Penyajian informasi              secara jelas agar mudah
+                                                               dipahami
+     Daftar kebutuhan tersebut menjadi dasar dalam menentukan rancangan solusi
+yang akan dikembangkan. Kebutuhan pengolahan citra, pelatihan model, klasifikasi
+kesehatan, dan evaluasi menjadi bagian utama karena berkaitan langsung dengan
+tujuan penelitian. Sementara itu, kebutuhan pengelolaan dan penyajian data
+mendukung agar hasil penelitian dapat digunakan dan dipahami dengan baik.
+
+2.2. Perancangan
+     Perancangan sistem merupakan tahapan yang dilakukan untuk menggambarkan
+struktur, alur proses, serta hubungan antarbagian dalam website Mangrove Sumatera.
+                                                                                    11
+
+
+
+
+Perancangan ini disusun berdasarkan hasil analisis kebutuhan sistem yang telah
+dijelaskan pada subbab sebelumnya.
+     Perancangan website Mangrove Sumatera dilakukan menggunakan beberapa
+pemodelan untuk memberikan gambaran mengenai interaksi pengguna dengan
+sistem, alur aktivitas, komunikasi antarbagian sistem, serta struktur data yang
+digunakan. Pemodelan tersebut meliputi Use Case Diagram, Activity Diagram,
+Sequence Diagram, Class Diagram, dan Entity Relationship Diagram (ERD).
+       Setiap diagram digunakan untuk menggambarkan aspek perancangan yang
+berbeda sehingga dapat memberikan pemahaman yang lebih terstruktur mengenai
+sistem yang dikembangkan.
+
+2.2.1. Use Case Diagram
+     Use Case Diagram merupakan diagram yang digunakan untuk menggambarkan
+hubungan antara aktor dengan fungsi-fungsi yang tersedia pada sistem. Pada
+perancangan website Mangrove Sumatera, Use Case Diagram digunakan untuk
+menunjukkan interaksi pengguna dengan fitur-fitur yang disediakan oleh sistem.
+Diagram ini terdiri dari satu aktor, yaitu User, yang dapat mengakses lima fungsi
+utama website.
+                                                                              12
+
+
+
+
+              Gambar 2.1 Use Case Diagram Website Mangrove Sumatera
+    Berdasarkan Gambar 2.1, aktor User memiliki lima interaksi utama dengan
+website Mangrove Sumatera. Interaksi tersebut meliputi melihat beranda untuk
+memperoleh pengenalan mengenai sistem, melihat peta kesehatan mangrove untuk
+mengetahui persebaran dan kondisi kesehatan mangrove secara spasial, melihat
+ringkasan data untuk memperoleh informasi statistik mengenai estimasi luas dan
+kondisi kesehatan mangrove, melihat data per provinsi untuk mengetahui luas dan
+komposisi kelas kesehatan pada sepuluh provinsi di Sumatera, serta melihat metode
+pengolahan data untuk memahami sumber data dan tahapan analisis yang digunakan.
+
+2.2.2. Activity Diagram
+    Pada website Mangrove Sumatera, Activity Diagram digunakan untuk
+menjelaskan tahapan interaksi antara pengguna dengan sistem ketika
+mengakses setiap fitur yang tersedia.
+A. Activity Diagram Melihat Beranda
+                                                                               13
+
+
+
+
+                     Gambar 2.2 Activity Diagram Melihat Beranda
+    Berdasarkan Gambar 2.2, proses melihat Beranda dimulai ketika pengguna
+membuka website Mangrove Sumatera. Selanjutnya, sistem memuat data yang
+bersumber dari file data.json dan memuat halaman Beranda. Setelah halaman berhasil
+dimuat, sistem menampilkan informasi pengenalan Mangrove Sumatera serta statistik
+singkat mangrove. Pengguna kemudian dapat melihat informasi yang ditampilkan
+pada halaman Beranda. Proses berakhir setelah pengguna memperoleh informasi
+yang tersedia pada halaman tersebut.
+B. Activity Diagram Melihat Peta Persebaran Mangrove.
+                                                                             14
+
+
+
+
+            Gambar 2.3 Activity Diagram Melihat Peta Persebaran Mangrove
+    Berdasarkan Gambar 2.3, proses melihat peta persebaran mangrove dimulai
+ketika pengguna memilih menu Peta pada website Mangrove Sumatera. Selanjutnya,
+sistem memuat halaman Peta dan menyediakan beberapa aktivitas yang dapat
+dilakukan pengguna, yaitu memilih layer peta, memilih wilayah pada peta, melihat
+peta persebaran mangrove, memperbesar, memperkecil, atau menggeser tampilan
+peta, serta melihat informasi wilayah. Aktivitas tersebut memungkinkan pengguna
+                                                                                 15
+
+
+
+
+untuk mengeksplorasi informasi persebaran mangrove sesuai dengan kebutuhan.
+Setelah pengguna melakukan aktivitas pada peta, sistem menampilkan informasi peta
+berdasarkan interaksi yang dilakukan. Proses kemudian berakhir setelah informasi
+peta ditampilkan kepada pengguna.
+C. Activity Diagram Melihat Ringkasan Data Mangrove.
+
+
+
+
+            Gambar 2.4 Activity Diagram Melihat Ringkasan Data Mangrove
+    Berdasarkan Gambar 2.4, proses melihat ringkasan data mangrove dimulai ketika
+pengguna memilih menu Ringkasan pada website Mangrove Sumatera. Selanjutnya,
+sistem memuat halaman Ringkasan dan mengambil data ringkasan yang bersumber
+dari file data.json. Setelah data berhasil dimuat, sistem menampilkan ringkasan data
+mangrove pada halaman tersebut. Pengguna kemudian dapat melihat informasi
+ringkasan yang telah ditampilkan oleh sistem. Proses berakhir setelah pengguna
+                                                                                16
+
+
+
+
+memperoleh informasi mengenai ringkasan data mangrove yang tersedia pada
+website.
+D. Activity Diagram Melihat Metode Pengolahan Data
+
+
+
+
+           Gambar 2.5 Activity Diagram Melihat Metode Pengolahan Data
+Berdasarkan Gambar 2.5, proses melihat metode pengolahan data dimulai ketika
+pengguna memilih menu Metode pada website Mangrove Sumatera. Selanjutnya,
+sistem memuat halaman Metode dan menampilkan informasi mengenai metode
+pengolahan data yang digunakan dalam proyek. Informasi tersebut mencakup sumber
+citra satelit, tahapan identifikasi kawasan mangrove, analisis kondisi kesehatan
+vegetasi, serta proses evaluasi hasil identifikasi. Pengguna kemudian dapat melihat
+dan memahami informasi metode pengolahan data yang telah disajikan oleh sistem.
+                                                                               17
+
+
+
+
+Proses berakhir setelah pengguna memperoleh informasi mengenai metode
+pengolahan data yang tersedia pada website.
+
+2.2.3. Sequence Diagram
+
+
+
+
+                             Gambar 2.6 Sequence Diagram
+    Berdasarkan Sequence Diagram yang dirancang, interaksi antara pengguna dan
+sistem pada website Mangrove Sumatera mencakup lima fungsi utama, yaitu melihat
+beranda, melihat peta kesehatan mangrove, melihat ringkasan data mangrove, melihat
+data per provinsi, dan melihat metode pengolahan data. Proses dimulai ketika
+pengguna mengakses masing-masing fungsi melalui website. Pada fungsi melihat
+beranda, sistem menyiapkan dan menampilkan informasi awal mengenai website
+Mangrove Sumatera. Selanjutnya, ketika pengguna memilih menu peta, sistem
+mengambil dan menampilkan sebaran kesehatan mangrove pada basemap satelit.
+Pada menu ringkasan, sistem menampilkan informasi statistik mengenai luas dan
+kondisi kesehatan mangrove. Ketika pengguna memilih menu Provinsi, sistem
+menyajikan luas mangrove setiap provinsi di Sumatera beserta perbandingannya
+terhadap Peta Mangrove Nasional (PMN) tahun 2025. Sementara itu, pada menu
+Metode, sistem menyajikan informasi mengenai sumber citra satelit serta tahapan
+                                                                                 18
+
+
+
+
+pengolahan dan analisis yang digunakan dalam proyek. Setelah informasi dari
+masing-masing fungsi ditampilkan, pengguna dapat melihat dan memperoleh
+informasi sesuai dengan menu yang dipilih. Dengan demikian, Sequence Diagram
+menggambarkan urutan komunikasi dan pertukaran informasi antara pengguna dan
+komponen sistem dalam menyediakan lima fungsi utama website Mangrove
+Sumatera.
+
+2.2.4. Class Diagram
+
+
+
+
+        Gambar 2.7 Class Diagram Website Mangrove Sumatera
+       Berdasarkan Class Diagram yang dirancang, website Mangrove Sumatera terdiri
+atas     tujuh     kelas   konseptual,   yaitu   DashboardMangrove,   PetaKesehatan,
+RingkasanData, Provinsi, HasilValidasi, MetodePengolahan, dan AmbangKesehatan.
+Kelas DashboardMangrove berperan sebagai komponen utama website yang
+menyediakan fungsi untuk memuat data, menampilkan menu, dan menyaring
+wilayah. Kelas tersebut berhubungan dengan kelas PetaKesehatan, RingkasanData,
+Provinsi,        HasilValidasi,   dan    MetodePengolahan     yang    masing-masing
+menggambarkan fungsi penyajian informasi pada website. Kelas PetaKesehatan
+memiliki hubungan dengan kelas Provinsi untuk menggambarkan penyajian
+                                                                                 19
+
+
+
+
+informasi spasial berdasarkan wilayah provinsi yang menjadi cakupan penelitian.
+Kelas RingkasanData dan kelas Provinsi berhubungan dengan data mangrove yang
+disajikan, sedangkan kelas HasilValidasi menggambarkan informasi evaluasi model
+segmentasi   mangrove.    Kelas   MetodePengolahan     menggambarkan      informasi
+mengenai sumber citra, tahun data, resolusi, metode klasifikasi, dan nilai Minimum
+Mapping Unit (MMU), serta berhubungan dengan kelas AmbangKesehatan yang
+menyimpan batas kelas kesehatan mangrove. Setiap kelas dilengkapi atribut dan
+metode yang menggambarkan fungsi penyajian informasi tersebut.
+
+2.3. Entity Relationship Diagram (ERD)
+     Entity Relationship Diagram (ERD) merupakan diagram yang digunakan untuk
+menggambarkan hubungan antarentitas beserta atribut yang dimiliki oleh setiap
+entitas. Pada proyek website Mangrove Sumatera, ERD dirancang untuk
+merepresentasikan struktur data yang digunakan dalam penyajian informasi
+persebaran dan kondisi kesehatan mangrove. Perancangan ini mencakup informasi
+metadata, ringkasan mangrove, data provinsi, hasil validasi, ambang kesehatan, serta
+analisis sensitivitas. Setiap entitas dilengkapi dengan atribut dan identitas yang
+dirancang menggunakan Primary Key (PK) dan Foreign Key (FK) untuk
+menggambarkan keterkaitan antarentitas. Rancangan ERD website Mangrove
+Sumatera dapat dilihat pada gambar berikut.
+                                                                                     20
+
+
+
+
+                           Gambar 2.8 ERD Mangrove Sumatera
+          Berdasarkan ERD yang dirancang, struktur data website Mangrove Sumatera
+terdiri    atas   tujuh   entitas   yang   saling   berhubungan,   yaitu   METADATA,
+RINGKASAN_MANGROVE, PROVINSI, AMBANG_KESEHATAN, VALIDASI,
+VALIDASI_WILAYAH, dan ANALISIS_SENSITIVITAS. Entitas METADATA
+berfungsi sebagai entitas utama yang merepresentasikan informasi umum mengenai
+data analisis, seperti judul, sensor, tahun data, resolusi, dan ukuran grid. Entitas ini
+berhubungan dengan RINGKASAN_MANGROVE yang merepresentasikan total
+luas mangrove, luas berdasarkan kategori kesehatan, serta persentase masing-masing
+kategori, dan dengan AMBANG_KESEHATAN yang merepresentasikan nilai batas
+kelas kesehatan beserta Minimum Mapping Unit (MMU). Entitas PROVINSI
+merepresentasikan informasi luas dan kondisi mangrove pada sepuluh provinsi di
+                                                                                 21
+
+
+
+
+Sumatera, dengan atribut berupa nama provinsi, luas total, luas setiap kategori
+kesehatan, serta luas pembanding dari Peta Mangrove Nasional (PMN) tahun 2025.
+Entitas VALIDASI merepresentasikan informasi evaluasi model segmentasi, yang
+mencakup jumlah titik validasi, nilai Intersection over Union (IoU), F1-score,
+precision, recall, dan Overall Accuracy, sedangkan VALIDASI_WILAYAH merinci
+hasil   validasi    menurut     provinsi     melalui    Foreign     Key.     Entitas
+ANALISIS_SENSITIVITAS merepresentasikan hasil analisis sensitivitas terhadap
+variasi ambang, yang mencakup nilai variasi serta luas mangrove pada setiap kategori
+kesehatan. Hubungan antarentitas digambarkan menggunakan relasi dan kardinalitas,
+dan setiap entitas dilengkapi Primary Key sebagai identitas utama serta Foreign Key
+sebagai penghubung dengan entitas lain.
+                                                                               22
+
+
+
+
+                                     BAB III.
+                  IMPLEMENTASI CAPSTONE PROJECT
+1   Tahapan dan Realisasi Capstone Project
+      Pembangunan solusi dalam Capstone Project ini dilaksanakan melalui tujuh
+tahapan kerja yang disusun secara sistematis, mulai dari analisis kebutuhan sistem
+hingga penyusunan laporan akhir. Seluruh tahapan dikelompokkan ke dalam lima
+fase utama, yaitu (1) perancangan sistem, (2) pengumpulan dan pengolahan data, (3)
+analisis kondisi mangrove, (4) pengembangan website dan dashboard, serta (5)
+pengujian dan pelaporan. Setiap tahapan saling berkaitan dan menghasilkan keluaran
+yang menjadi dasar bagi tahapan selanjutnya. Dengan demikian, proses pembangunan
+website monitoring kesehatan mangrove dapat berjalan secara terstruktur dan
+menghasilkan informasi yang mudah dipahami melalui visualisasi peta dan dashboard
+interaktif.
+
+
+
+
+              Gambar 3.1 Alur tahapan dan status realisasi Capstone Project
+      Gambar 3.1 menggunakan warna yang berbeda untuk membedakan setiap fase
+pengerjaan proyek. Warna oranye menunjukkan Fase 1 (perancangan sistem), warna
+biru menunjukkan Fase 2 (pengumpulan dan pengolahan data), warna hijau
+menunjukkan Fase 3 (analisis kondisi mangrove), warna ungu menunjukkan Fase 4
+                                                                                  23
+
+
+
+
+(pengembangan website dan dashboard), serta warna merah menunjukkan Fase 5
+(pengujian dan pelaporan).
+      Selain itu, status pengerjaan dibedakan melalui tampilan kotak, yaitu tahapan
+yang sudah selesai menggunakan warna penuh, sedangkan tahapan yang masih
+dikerjakan menggunakan warna lebih muda dan garis putus-putus. Berdasarkan
+Gambar 3.1, terdapat tujuh tahapan pengerjaan (T1–T7) yang dimulai dari analisis
+kebutuhan sistem, pengumpulan dan pengolahan data mangrove, analisis kondisi
+mangrove, pengembangan website, hingga pengujian dan penyusunan laporan akhir.
+Setiap tahapan dilakukan secara berurutan agar proses pengerjaan proyek dapat
+berjalan dengan baik dan sesuai dengan tujuan yang telah ditentukan.
+3.1.1 Fase 1: Perancangan Sistem
+       Tahap pertama dilakukan untuk mengetahui permasalahan dan kebutuhan
+dalam pembuatan website monitoring kesehatan mangrove. Pada tahap ini ditentukan
+tujuan pembuatan website, wilayah penelitian, data yang dibutuhkan, serta fitur-fitur
+yang akan digunakan. Beberapa fitur yang direncanakan meliputi peta interaktif,
+informasi kondisi mangrove, filter provinsi, tabel data, dan ringkasan luas mangrove.
+Hasil dari tahap ini digunakan sebagai acuan untuk proses pengerjaan selanjutnya.
+Tahap ini telah diselesaikan.
+3.1.2 Fase 2: Pengumpulan dan Pengolahan Data
+       Tahap T2 (Pengumpulan Data Mangrove). Pada tahap ini dilakukan
+pengumpulan data yang akan digunakan dalam proses monitoring kesehatan
+mangrove. Data utama yang digunakan adalah Fractional Canopy Cover (FCC) tahun
+2023 dari dataset CGMD-AFCC30 berbasis citra Landsat. Selain itu, digunakan juga
+data batas administrasi wilayah dan Peta Mangrove Nasional (PMN) tahun 2025
+sebagai data pembanding. Data tersebut nantinya digunakan untuk mengetahui
+kondisi dan luas mangrove di wilayah penelitian. Tahap ini telah diselesaikan.
+       Tahap T3 (Pengolahan dan Klasifikasi Data). Setelah data terkumpul, tahap
+selanjutnya adalah melakukan pengolahan data raster sesuai dengan wilayah
+penelitian, yaitu sepuluh provinsi di Pulau Sumatera. Data FCC kemudian
+                                                                                      24
+
+
+
+
+dikelompokkan menjadi tiga kategori berdasarkan nilai tutupan kanopi, yaitu sehat
+dengan nilai FCC ≥ 70%, sedang dengan nilai FCC 30–70%, dan jarang dengan nilai
+FCC kurang dari 30%. Pengelompokan ini dilakukan untuk mengetahui kondisi
+tutupan mangrove berdasarkan data yang telah diperoleh. Tahap ini telah
+diselesaikan.
+3.1.3 Fase 3: Analisis Kondisi Mangrove
+       Tahap T4 (Analisis dan Perhitungan Luas Mangrove). Pada tahap ini
+dilakukan perhitungan luas mangrove berdasarkan hasil klasifikasi yang telah dibuat
+sebelumnya. Perhitungan dilakukan dengan menghitung jumlah piksel pada setiap
+kategori, kemudian mengubahnya menjadi satuan hektare. Setiap piksel memiliki
+ukuran 30 × 30 meter atau setara dengan 0,09 hektare. Selanjutnya, hasil perhitungan
+dibandingkan dengan data Peta Mangrove Nasional (PMN) tahun 2025 untuk
+mengetahui perbedaan luas mangrove pada setiap provinsi. Hasil dari tahap ini
+nantinya digunakan sebagai informasi yang ditampilkan pada website. Tahap ini telah
+diselesaikan.
+3.1.4 Fase 4: Pengembangan Website dan Dashboard
+       Tahap T5 (Pengembangan Website Monitoring). Tahap ini merupakan proses
+pembuatan website yang digunakan untuk menampilkan hasil pengolahan dan
+analisis data mangrove. Pada tahap ini dilakukan pembuatan tampilan website,
+penyusunan dashboard, serta memasukkan data yang telah diolah ke dalam sistem.
+Website dilengkapi dengan beberapa fitur, seperti peta interaktif, filter provinsi, tabel
+informasi, grafik, dan ringkasan luas mangrove. Fitur-fitur tersebut dibuat agar
+pengguna dapat melihat dan memahami informasi kondisi mangrove dengan lebih
+mudah. Tahap ini telah diselesaikan.
+3.1.5 Fase 5: Pengujian dan Pelaporan
+       Tahap T6 (Pengujian dan Evaluasi Website). Tahap ini dilakukan untuk
+memastikan bahwa website dapat berjalan dengan baik sesuai dengan fungsi yang
+telah dibuat. Pengujian dilakukan pada beberapa fitur, seperti peta interaktif, filter
+provinsi, tabel data, grafik, dan ringkasan luas mangrove. Selain itu, dilakukan
+                                                                                    25
+
+
+
+
+pengecekan untuk memastikan bahwa informasi yang ditampilkan pada website
+sesuai dengan hasil pengolahan data. Pada saat laporan ini disusun, tahap T6 masih
+dalam proses pengerjaan.
+        Tahap T7 (Penyusunan Laporan Akhir). Tahap terakhir adalah menyusun
+laporan yang berisi seluruh proses pengerjaan Capstone Project, mulai dari
+pengumpulan data, pengolahan data, klasifikasi kondisi mangrove, perhitungan luas,
+hingga pembuatan website. Laporan ini juga mencakup hasil pengujian dan evaluasi
+website. Selain itu, dilakukan perbaikan apabila masih terdapat kekurangan dalam
+penulisan maupun hasil pengerjaan proyek. Pada saat laporan ini disusun, tahap T7
+masih dalam proses pengerjaan.
+3.1.6 Rekapitulasi Realisasi Tahapan
+     Seluruh tahapan pembangunan solusi yang telah dilakukan dirangkum dalam
+Tabel 3.1.
+          Tabel 3.1 Rekapitulasi Tahapan dan Status Realisasi Capstone Project
+
+ Kode                        Tahapan                          Fase         Status
+
+   T1     Analisis kebutuhan sistem                          Fase 1       Selesai
+
+   T2     Pengumpulan data mangrove                          Fase 2       Selesai
+
+   T3     Pengolahan dan klasifikasi data                    Fase 2       Selesai
+
+   T4     Analisis dan perhitungan luas mangrove             Fase 3       Selesai
+
+   T5     Pengembangan website monitoring                    Fase 4       Selesai
+
+   T6     Pengujian dan evaluasi website                     Fase 5      Berjalan
+   T7     Penyusunan laporan akhir                           Fase 5      Berjalan
+
+
+    terdapat tujuh tahapan dalam pengerjaan Capstone Project ini. Dari tujuh tahapan
+tersebut, lima tahapan telah selesai dilakukan, sedangkan dua tahapan lainnya masih
+dalam proses pengerjaan. Tahapan yang telah selesai meliputi analisis kebutuhan
+sistem, pengumpulan data, pengolahan dan klasifikasi data, analisis kondisi
+                                                                                 26
+
+
+
+
+mangrove, serta pengembangan website. Sementara itu, tahapan yang masih
+dikerjakan adalah pengujian website dan penyusunan laporan akhir. Dengan
+demikian, pengerjaan proyek sudah memasuki tahap akhir, yaitu memastikan seluruh
+fitur website berjalan dengan baik dan menyelesaikan laporan Capstone Project.
+3.2 Timeline Capstone Project
+    Timeline pelaksanaan proyek capstone berlangsung selama tiga bulan, yaitu
+September hingga November, dengan total 12 minggu dan sepuluh aktivitas kegiatan
+berbobot keseluruhan 100%. Kegiatan dimulai dari analisis kebutuhan dan studi
+literatur, pengumpulan serta preprocessing citra satelit, identifikasi dan pemetaan
+mangrove, ekstraksi fitur, penyusunan dataset, implementasi dan evaluasi model
+Deep Learning, visualisasi hasil klasifikasi, hingga penyusunan laporan dan
+presentasi.
+    Setiap tahapan memiliki jadwal dan penanggung jawab masing-masing.
+Perkembangan proyek digambarkan melalui bobot pekerjaan setiap minggu, sehingga
+progres rencana dapat dihitung secara kumulatif hingga mencapai 100% pada akhir
+November. Jadwal, pembagian tanggung jawab, dan bobot pekerjaan disajikan pada
+Tabel 3.2.
+                                                                                                                                           27
+
+
+
+
+                                           Tabel 3.2 Timeline, penanggung jawab, dan progres Capstone Project
+No                Aktivitas               Sep   Sep   Sep   Okt   Okt    Okt   Okt   Okt   Okt   Nov    Nov     Nov   Bobot         Penanggung
+                                          M1    M2    M3    M4    M5     M6    M7    M8    M9    M10    M11     M12    (%)            Jawab
+A1 Analisis kebutuhan sistem              3     4      3     -     -      -     -     -     -      -     -       -     10     Seluruh anggota
+A2 Pengumpulan data Sentinel-2            -     4      6     -     -      -     -     -     -      -     -       -     10     Naufal Rizqullah R.
+A3 Preprocessing citra (cloud masking,    -     -      4     4     4      -     -     -     -      -     -       -     12     Okta Kurnia A.
+    komposit)
+A4 Pelabelan dan penyusunan dataset        -     -     -     4     4      4     -     -     -      -     -       -     12     Aulia Afdhal H.
+A5 Pelatihan model U-Net                   -     -     -     -     -      5     5     -     -      -     -       -     10     Aulia Afdhal H.
+A6 Evaluasi model dan analisis akurasi     -     -     -     -     -      4     4     -     -      -     -       -      8     Okta Kurnia A.
+A7 Klasifikasi kesehatan dan               -     -     -     -     -      -     5     5     5      -     -       -     15     Naufal Rizqullah R.
+    perhitungan luas
+A8 Pengembangan antarmuka                  -     -     -     -     -      -     -     4     4      -     -       -     8      Aulia Afdhal H.
+    dashboard
+A9 Integrasi data dan peta interaktif     -     -      -     -     -      -     -     -      4    4      -       -     8      Okta Kurnia A.
+A10 Pengujian, dokumentasi, dan laporan   -     -      -     -     -      -     -     -      -    2      2       3     7      Seluruh anggota
+    Total bobot mingguan (%)              3     8     13     8     8     13    14     9     13    6      2       3    100
+                                                                                    28
+
+
+
+
+3.2.1 Penanggung Jawab Tahapan
+       Pembagian penanggung jawab pada proyek Capstone ini dilakukan
+berdasarkan tugas dan kemampuan masing-masing anggota tim dalam menyelesaikan
+setiap tahapan penelitian. Okta Kurnia Ariansyah bertanggung jawab pada tahap T1
+(analisis kebutuhan dan studi literatur) serta T5 (ekstraksi fitur citra). Aulia Afdhal
+Hafidzah bertanggung jawab pada tahap T2 (pengumpulan data citra satelit) dan T4
+(identifikasi dan pelabelan data mangrove). Naufal Rizqullah Ramadhan bertanggung
+jawab pada tahap T3 (preprocessing citra satelit) dan T6 (penyusunan dataset).
+Selanjutnya, tahap T7 (implementasi model Deep Learning) dikerjakan bersama oleh
+Okta Kurnia Ariansyah dan Naufal Rizqullah Ramadhan karena membutuhkan kerja
+sama dalam pengembangan dan pelatihan model klasifikasi kesehatan mangrove.
+Tahap T8 (evaluasi model klasifikasi) menjadi tanggung jawab Okta Kurnia
+Ariansyah, sedangkan tahap T9 (visualisasi hasil klasifikasi) dikerjakan oleh Aulia
+Afdhal Hafidzah dan Naufal Rizqullah Ramadhan. Adapun tahap T10 (penyusunan
+laporan dan presentasi) dikerjakan oleh seluruh anggota tim karena membutuhkan
+kolaborasi dalam penyusunan hasil akhir dan persiapan presentasi proyek.
+3.2.2 Analisis Perencanaan
+       Berdasarkan Tabel 3.2, progres rencana proyek Capstone ditargetkan
+mencapai 32% pada akhir September (M4), 76% pada akhir Oktober (M8), dan
+100% pada akhir November (M12). Pada awal pelaksanaan, yaitu September
+M1–M2, perkembangan proyek masih relatif rendah karena kegiatan
+difokuskan pada analisis kebutuhan, studi literatur, serta persiapan dan
+pengumpulan data citra satelit. Progres mulai meningkat pada September M3
+hingga Oktober karena beberapa tahapan mulai dikerjakan secara bersamaan,
+seperti preprocessing citra satelit, identifikasi dan pelabelan data mangrove,
+ekstraksi fitur citra, serta penyusunan dataset.
+      Peningkatan progres terbesar terjadi pada Oktober M3 dengan bobot pekerjaan
+sebesar 14%, yang menunjukkan bahwa pada periode tersebut terdapat beberapa
+aktivitas penting yang berjalan secara bersamaan. Selanjutnya, pada bulan November,
+                                                                                    29
+
+
+
+
+kegiatan difokuskan pada penyelesaian implementasi model Deep Learning, evaluasi
+model klasifikasi, visualisasi hasil klasifikasi, serta penyusunan laporan dan
+presentasi. Beban pekerjaan mulai berkurang pada akhir November karena sebagian
+besar tahapan utama telah diselesaikan dan tim berfokus pada penyelesaian hasil
+akhir proyek.
+      Aktivitas dengan bobot terbesar adalah A7 (klasifikasi kesehatan dan
+perhitungan luas) sebesar 15%, diikuti A3 (preprocessing citra) dan A4 (pelabelan
+dan penyusunan dataset) masing-masing sebesar 12%. Hal ini menunjukkan bahwa
+pengolahan data citra dan penurunan kelas kesehatan merupakan bagian terbesar
+dalam pelaksanaan proyek monitoring kesehatan mangrove.
+3.2.3 Realisasi Pelaksanaan
+      Realisasi pelaksanaan proyek Capstone ini mengacu pada tahapan kegiatan
+yang telah disusun pada subbab 3.1. Berdasarkan jadwal yang telah direncanakan,
+tahapan T1 sampai T9 yang meliputi analisis kebutuhan dan studi literatur,
+pengumpulan data citra satelit, preprocessing citra satelit, identifikasi dan pelabelan
+data mangrove, ekstraksi fitur citra, penyusunan dataset, implementasi model Deep
+Learning, evaluasi model klasifikasi, serta visualisasi hasil klasifikasi ditargetkan
+selesai sebelum tahap akhir proyek. Sementara itu, tahap T10, yaitu penyusunan
+laporan dan presentasi, dijadwalkan mulai dilaksanakan pada bulan November hingga
+akhir periode proyek.
+      Pelaksanaan setiap tahapan dilakukan sesuai dengan pembagian tugas dan
+tanggung jawab masing-masing anggota tim. Baris progres realisasi pada Tabel 3.2
+digunakan untuk mencatat persentase pencapaian aktual setiap minggu, sehingga
+perkembangan proyek dapat dibandingkan dengan progres yang telah direncanakan.
+Dengan demikian, dapat diketahui apakah pelaksanaan proyek monitoring kesehatan
+mangrove berbasis citra satelit dan Deep Learning berjalan sesuai dengan jadwal
+yang telah ditetapkan. Hasil pemantauan tersebut juga menjadi bahan evaluasi untuk
+mengidentifikasi keterlambatan dan menentukan langkah perbaikan agar proyek
+dapat diselesaikan tepat waktu.
+                                                                               30
+
+
+
+
+3.3 Hasil Capstone Project
+     Hasil utama dari Capstone Project ini berupa sebuah dashboard berbasis web
+bernama “Monitoring Kesehatan Mangrove Sumatera” yang dikembangkan untuk
+menampilkan informasi mengenai kondisi dan persebaran mangrove di wilayah Pulau
+Sumatera. Dashboard ini memanfaatkan data citra satelit untuk mengetahui tingkat
+kerapatan tutupan kanopi mangrove (Fractional Canopy Cover/FCC), yang kemudian
+dikelompokkan ke dalam tiga kategori, yaitu sehat, sedang, dan jarang. Hasil
+pengolahan data disajikan dalam bentuk peta interaktif, ringkasan statistik, serta
+informasi luas mangrove berdasarkan masing-masing provinsi.
+     Dashboard juga menampilkan perbandingan data mangrove dari CGMD-
+AFCC30 tahun 2023 dengan Peta Mangrove Nasional (PMN) tahun 2025. Seluruh
+informasi yang ditampilkan diperoleh dari hasil pengolahan dataset sehingga
+pengguna dapat melihat kondisi mangrove secara lebih terstruktur dan mudah
+dipahami. Subbab ini selanjutnya membahas arsitektur dashboard, tampilan setiap
+fitur atau halaman, serta hasil klasifikasi dan informasi persebaran mangrove yang
+diperoleh dari proses pengolahan data.
+ 3.3.1 Arsitektur dan Struktur Berkas Dashboard
+     Dashboard Monitoring Kesehatan Mangrove Sumatera dikembangkan sebagai
+aplikasi berbasis web yang digunakan untuk menampilkan hasil pengolahan dan
+analisis kondisi mangrove di Pulau Sumatera. Sistem ini dirancang dengan beberapa
+bagian utama, yaitu halaman beranda, peta interaktif, ringkasan angka, data per
+provinsi, serta halaman metodologi. Setiap bagian memiliki fungsi yang berbeda,
+tetapi saling terhubung untuk memberikan informasi mengenai kondisi dan
+persebaran mangrove secara lebih lengkap. Pada bagian peta, dashboard
+menampilkan hasil klasifikasi kerapatan kanopi berdasarkan data Fractional Canopy
+Cover (FCC) tahun 2023 dari CGMD-AFCC30 dengan resolusi 30 meter. Struktur
+berkas dan fungsinya disajikan pada Tabel 3.3.
+                                                                                31
+
+
+
+
+             Tabel 3.3 Halaman/Komponen dan Fungsi dashboard
+
+Halaman/Komponen                       Fungsi
+Beranda (Home)                         Menampilkan          halaman        utama
+                                 website       yang       berisi       informasi
+                                 monitoring       kesehatan            mangrove
+                                 Sumatera,      total      luas       mangrove,
+                                 persentase     mangrove          sehat,   jumlah
+                                 provinsi, serta perbandingan dengan
+                                 Peta Mangrove Nasional (PMN) 2025
+Peta (Peta Interaktif)                 Menampilkan          persebaran       dan
+                                 kondisi kesehatan mangrove di wilayah
+                                 Sumatera berdasarkan data Fractional
+                                 Canopy Cover (FCC) tahun 2023
+                                 dengan resolusi spasial 30 meter
+Filter Provinsi                        Memungkinkan                    pengguna
+                                 memilih       provinsi      tertentu       untuk
+                                 memperbesar tampilan peta dan melihat
+                                 informasi      mangrove          secara    lebih
+                                 terperinci.
+Legenda                                Menampilkan klasifikasi kondisi
+                                 mangrove berdasarkan nilai FCC, yaitu
+                                 sehat (≥70%), sedang (30–70%).
+Layer Peta                             Mengatur tampilan lapisan peta,
+                                 meliputi kesehatan mangrove, extent
+                                 mangrove,      dan       batas      administrasi
+                                 provinsi
+                                                                                     32
+
+
+
+
+3.3.2 Tab Peta.
+        Tab Peta merupakan halaman yang menampilkan persebaran kondisi kesehatan
+mangrove di seluruh wilayah Sumatera secara spasial (Gambar 3.2). Peta ini
+menggunakan data Fractional Canopy Cover (FCC) tahun 2023 dari dataset CGMD-
+AFCC30 dengan resolusi spasial 30 meter. Pengguna dapat memilih provinsi tertentu
+melalui fitur filter untuk memperbesar tampilan wilayah dan menampilkan detail
+peta. Selain itu, tersedia fitur layer peta yang terdiri dari kesehatan mangrove, extent
+mangrove, dan batas administrasi provinsi yang dapat diaktifkan atau dinonaktifkan
+sesuai kebutuhan. Legenda peta menampilkan tiga kategori kondisi kesehatan
+mangrove, yaitu sehat (≥70%), sedang (30–70%), dan jarang (<30%).30 meter220
+meter
+
+
+
+
+               Gambar 3.2 Tampilan Tab Peta Kesehatan Mangrove Sumatera
+        Pada bagian area peta, website menampilkan persebaran wilayah mangrove di
+Sumatera berdasarkan tingkat kesehatan vegetasi yang diperoleh dari data Fractional
+Canopy Cover (FCC) tahun 2023. Setiap wilayah mangrove ditampilkan
+menggunakan warna yang berbeda untuk menunjukkan kondisi kesehatannya, yaitu
+hijau untuk kategori sehat (≥70%), kuning untuk kategori sedang (30–70%), dan
+merah untuk kategori jarang (<30%).
+                                                                                33
+
+
+
+
+3.3.3 Tab Ringkasan
+      Tab Ringkasan merupakan halaman yang menampilkan hasil keseluruhan
+analisis kondisi kesehatan mangrove di wilayah Sumatera dalam bentuk informasi
+statistik dan visualisasi data. Halaman ini digunakan untuk memberikan gambaran
+umum mengenai luas mangrove berdasarkan tiga kategori kesehatan, yaitu sehat,
+sedang, dan jarang. Informasi tersebut disajikan agar pengguna dapat mengetahui
+kondisi mangrove secara keseluruhan tanpa harus melihat setiap wilayah melalui peta
+
+
+
+
+interaktif.
+              Gambar 3.3 Tampilan Tab Ringkasan Kesehatan Mangrove Sumatera
+      Pada bagian ringkasan, pengguna dapat melihat total luas mangrove yang
+teridentifikasi berdasarkan hasil pengolahan data FCC tahun 2023. Selain itu,
+ditampilkan juga pembagian luas mangrove berdasarkan masing-masing kategori
+kesehatan beserta persentasenya. Penyajian data ini membantu pengguna mengetahui
+kategori mangrove yang memiliki luas paling besar maupun paling kecil di wilayah
+Sumatera.
+3.3.4 Tab Provinsi
+                                                                                 34
+
+
+
+
+                Gambar 3.4 Tab Provinsi Kesehatan Mangrove Sumatera
+     Pada Gambar 3.4, informasi disajikan dalam bentuk tabel yang memudahkan
+pengguna untuk melihat dan membandingkan kondisi mangrove antarprovinsi. Selain
+itu, terdapat data pembanding dari Peta Mangrove Nasional (PMN) tahun 2025 yang
+digunakan untuk melihat perbedaan hasil perhitungan luas mangrove antara data FCC
+2023 dan data PMN 2025.
+     Melalui Tab Provinsi, pengguna dapat mengetahui provinsi yang memiliki luas
+mangrove paling besar hingga paling kecil, serta melihat komposisi kondisi kesehatan
+mangrove pada setiap wilayah. Dengan adanya halaman ini, hasil analisis dapat
+disajikan secara lebih terperinci sehingga lebih mudah dipahami dan digunakan untuk
+membandingkan kondisi serta persebaran mangrove pada sepuluh provinsi di
+Sumatera.
+3.3.5 Tab Metode
+     Tab Metode merupakan halaman yang menjelaskan tahapan pengolahan data
+yang digunakan dalam proyek Monitoring Kesehatan Mangrove Sumatera. Halaman
+ini bertujuan untuk memberikan informasi mengenai proses yang dilakukan hingga
+menghasilkan data luas dan klasifikasi kesehatan mangrove pada sepuluh provinsi di
+Sumatera.
+                                                                                35
+
+
+
+
+                  Gambar 3.5 Tab Metode Kesehatan Mangrove Sumatera
+      Pada Gambar 3.5, Tab Metode menampilkan beberapa tahapan
+pengolahan data. Tahap pertama adalah pengambilan data Fractional Canopy
+Cover (FCC) tahun 2023 dari dataset CGMD-AFCC30 yang bersumber dari
+citra satelit Landsat dengan resolusi spasial 30 meter. Tahap kedua adalah
+pemilihan tile data berukuran 1° × 1° yang mencakup wilayah sepuluh provinsi
+pesisir Sumatera, kemudian dilakukan pemotongan data menggunakan batas
+administrasi wilayah.
+      Tahap ketiga adalah proses klasifikasi kondisi mangrove berdasarkan nilai FCC
+menjadi tiga kategori, yaitu sehat dengan nilai ≥70%, sedang dengan nilai 30–70%,
+dan jarang dengan nilai <30%.
+ 3.3.6 Evaluasi Model Deep Learning
+      Model segmentasi mangrove dievaluasi pada 495 titik validasi yang tidak
+digunakan pada saat pelatihan. Kinerja model diukur menggunakan Intersection over
+Union (IoU), F1-score, dan Overall Accuracy (OA), dengan interval kepercayaan
+95% yang diperoleh melalui bootstrap 2.000 kali resampling pada tingkat titik
+validasi. Hasil evaluasi disajikan pada Tabel 3.5.
+                   Tabel 3.5 Hasil Evaluasi Model Segmentasi Mangrove
+                                                                                          36
+
+
+
+
+ Metrik                                   Nilai                Interval Kepercayaan 95%
+ IoU                                      0,325                       0,270 – 0,379
+ F1-score                                 0,490                       0,425 – 0,550
+ Overall Accuracy                         0,627                       0,584 – 0,667
+      Nilai IoU sebesar 0,325 menunjukkan bahwa model sudah mampu mengenali
+kawasan mangrove, tetapi ketepatan batas antar-kelas kesehatan masih terbatas.
+Karena itu, klasifikasi kesehatan pada skala sepuluh provinsi Sumatera tetap
+menggunakan ambang Fractional Canopy Cover (FCC) yang telah dijelaskan pada
+Bab II, sedangkan model Deep Learning berperan pada penurunan extent mangrove
+di wilayah pilot. Keterbatasan ini menjadi dasar penyusunan saran pengembangan
+pada Bab IV.
+3.4 Pengujian Hasil Capstone Project
+      Pengujian dilakukan untuk memvalidasi fungsionalitas, keandalan, kinerja,
+kompatibilitas, dan keamanan website Monitoring Kesehatan Mangrove Sumatera.
+Pengujian ini bertujuan untuk memastikan bahwa dashboard dapat menampilkan
+informasi persebaran mangrove, data luas wilayah mangrove, klasifikasi tingkat
+kesehatan mangrove, serta visualisasi peta secara sesuai. Jenis pengujian yang
+digunakan meliputi functional testing, usability testing, security testing, performance
+testing, dan compatibility testing. Pengujian dilakukan terhadap fitur-fitur utama
+website, seperti navigasi halaman, tampilan data statistik, peta interaktif, serta filter
+berdasarkan provinsi. Hasil pengujian digunakan untuk mengetahui apakah setiap
+fitur berjalan dengan baik dan sesuai dengan kebutuhan pengguna.
+                            Tabel 3.4 Hasil Pengujian dashboard
+
+      N       Jenis            Hasil Pengujian                             Status
+ o         Pengujian
+      1    Functional          Navigasi halaman Beranda, Peta,             Lulus
+             Testing     Ringkasan,    Provinsi,   dan    Metode
+                         teridentifikasi pada website
+      2     Usability          Struktur menu dan informasi                 Lulus
+             Testing     project tersusun dengan jelas
+                                                                                 37
+
+
+
+
+     3      Security          Website menggunakan HTTPS,              Lulus
+            Testing      Memeriksa keterbacaan informasi.
+     4 Performance            Waktu loading halaman.                  Lulus
+            Testing
+     5 Compatibility          Mengakses      website   melalui        Lulus
+            Testing      Chrome.
+
+
+
+
+                                      BAB IV.
+                       KESIMPULAN CAPSTONE PROJECT
+         Berdasarkan Capstone Project yang telah kami buat, dapat disimpulkan bahwa
+website Monitoring Kesehatan Mangrove Sumatera merupakan sebuah platform yang
+digunakan untuk melihat dan memantau persebaran serta kondisi kesehatan mangrove
+di wilayah Sumatera. Website ini memanfaatkan data geospasial untuk menampilkan
+informasi mengenai luas mangrove, tingkat kerapatan kanopi, dan klasifikasi
+kesehatan mangrove ke dalam kategori sehat, sedang, dan jarang. Dengan adanya
+fitur peta interaktif, dashboard statistik, dan informasi berdasarkan provinsi,
+pengguna dapat lebih mudah memahami kondisi mangrove di wilayah Sumatera.
+         Selain itu, website ini juga kami lakukan pengujian untuk memastikan fitur-
+fitur yang tersedia dapat berjalan sesuai dengan fungsinya. Pengujian yang dilakukan
+meliputi Functional Testing, Usability Testing, Security Testing, Performance
+Testing, dan Compatibility Testing. Secara keseluruhan, project ini diharapkan dapat
+membantu pengguna dalam memperoleh informasi mengenai kondisi mangrove serta
+menjadi media pendukung dalam meningkatkan kesadaran akan pentingnya menjaga
+dan melestarikan ekosistem mangrove di wilayah Sumatera.
+38
+                                                                                   39
+
+
+
+
+                               DAFTAR PUSTAKA
+Dimyati, M., Umarhadi, D. A., Jamaluddin, I., Awanda, D., & Widyatmanti, W.
+       (2023). Mangrove monitoring revealed by MDPrePost-Net using archived
+       Landsat imageries. Remote Sensing Applications: Society and Environment,
+       32, Article 101041. https://doi.org/10.1016/j.rsase.2023.101041
+Kaskoyo, H., Hartati, F., Bakri, S., Febryano, I. G., Dewi, B. S., & Nurcahyani, N.
+       (2023). Satellite based analysis of mangrove cover and density change in
+       mangroves of Tulang Bawang District, Lampung Province, Indonesia.
+       Biodiversitas, 24(5), 3019–3028. https://doi.org/10.13057/biodiv/d240557
+Lassalle, G., & de Souza Filho, C. R. (2022). Tracking canopy gaps in mangroves
+       remotely using deep learning. Remote Sensing in Ecology and Conservation,
+       8(6), 890–903. https://doi.org/10.1002/rse2.289
+Seydi, S. T., Ahmadi, S. A., Ghorbanian, A., & Amani, M. (2024). Land cover
+       mapping in a mangrove ecosystem using hybrid selective kernel-based
+       convolutional neural networks and multi-temporal Sentinel-2 imagery.
+       Remote Sensing, 16(15), Article 2849. https://doi.org/10.3390/rs16152849
+Tran, T. V., Reef, R., & Zhu, X. (2022). A review of spectral indices for mangrove
+       remote      sensing.    Remote       Sensing,     14(19),    Article     4868.
+       https://doi.org/10.3390/rs14194868
+Wei, Y., Cheng, Y., Yin, X., Xu, Q., Ke, J., & Li, X. (2023). Deep learning-based
+       classification of high-resolution satellite images for mangrove mapping.
+       Applied Sciences, 13(14), Article 8526. https://doi.org/10.3390/app13148526
+Zhang, H., Xia, Q., Dai, S., Zheng, Q., Zhang, Y., & Deng, X. (2023). Mangrove
+       forest mapping from object-oriented multi-feature ensemble classification
+       using Sentinel-2 images. Frontiers in Marine Science, 10, Article 1243116.
+       https://doi.org/10.3389/fmars.2023.1243116
+Zhang, Z., Murray, N. J., Song, X. P., Bunting, P., Worthington, T. A., Fatoyinbo, L.,
+       Mao, D., Jia, M., Arifanti, V. B., Aung, T., Htay, S. S., & Friess, D. A.
+       (2026). Unexpected expansion and regrowth in Earth's mangrove forests over
+                                                                    40
+
+
+
+
+the    past    four     decades.     Science,   392(6802),   1082–1087.
+https://doi.org/10.1126/science.aec9773
+                                                                           41
+
+
+
+
+                               LAMPIRAN
+
+
+    Lampiran bersifat opsional bergantung hasil kesepakatan dengan Dosen
+Pembimbing Capstone. Lampiran dapat berupa:
+          Bukti pelaksanaan pengambilan data seperti pertanyaan kuesioner,
+           resume jawaban responden, dan dokumentasi pengambilan data
+          Tabel yang terlalu panjang yang masih diperlukan tetapi tidak
+           memungkinkan untuk ditayangkan di bagian utama skripsi.
+          Gambar-gambar pendukung yang tidak terlalu penting untuk
+           ditampilkan di bagian utama. Akan tetapi, dapat mendukung
+           dalam memberikan argumentasi/pengamatan/analisis
+
